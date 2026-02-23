@@ -1,35 +1,24 @@
-# Concurrency Handling Strategy
+# Non-Functional Requirements
 
-One of the non-functional requirements of the system is to support concurrent users without performance degradation, which is particularly important during ticket reservation operations.
+## Concurrency
 
-## 3.1 Concurrency Problem Scenario
+The system must prevent double booking by ensuring atomic seat updates.
 
-If two users attempt to reserve the last available ticket at the same time, the system must prevent both reservations from succeeding, which would result in inconsistent ticket counts.
+## Availability
 
-## 3.2 Concurrency Solution
+The system must be cloud-deployed and maintain high uptime (≥99%).
 
-The system handles concurrency using:
+## Performance
 
-  * Transactional Management
-  * Optimistic Locking via Versioning
+  * Search operations must return within 2 seconds.
+  * Reservation confirmation must complete within 3 seconds.
 
-### 3.2.1 Transaction Management
+## Security
 
-All reservation operations are executed within database transactions using Spring’s `@Transactional` annotation in the service layer. This ensures:
+  * Passwords must be encrypted.
+  * Role-based access control must separate Customer and Admin.
 
-  * Atomicity of ticket updates
-  * Consistent state transitions
-  * Automatic rollback in case of failure
+## Reliability
 
-### 3.2.2 Optimistic Locking Using `@Version`
-
-To prevent lost updates, optimistic locking is implemented in the `Event` entity with an `@Version` field (`private Long version;`).
-
-When multiple users attempt to update the same event record:
-
-  * Each update checks the version number.
-  * If the version has changed (meaning another transaction updated the record first), the transaction fails.
-  * The system throws an exception.
-  * The user can retry the operation.
-
-This ensures that only one successful update occurs when concurrent modifications happen.
+  * CI/CD must validate every commit.
+  * Unit tests must run automatically.
