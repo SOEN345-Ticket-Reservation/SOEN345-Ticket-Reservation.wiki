@@ -1,5 +1,3 @@
-# 1\. Cloud Backend Approach
-
 ## Cloud Backend Technology Stack
 
 The backend of the Ticket Reservation Application is implemented using Spring Boot REST API with a PostgreSQL relational database hosted in the cloud.
