@@ -42,5 +42,3 @@ This architecture:
   * Ensures data consistency
   * Remains simple and manageable for a student project
   * Avoids unnecessary complexity, such as microservices or distributed systems
-
-The solution strikes a balance between realism and academic feasibility.
